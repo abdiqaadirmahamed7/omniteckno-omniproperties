@@ -1,0 +1,365 @@
+.renewal-page {
+  width: 100%;
+  min-width: 0;
+}
+
+.renewal-header {
+  flex-wrap: wrap;
+}
+
+.renewal-server-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #475569;
+  font-size: 13px;
+}
+
+.renewal-server-date svg { color: var(--primary); }
+
+.renewal-stats {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.renewal-stat-card {
+  min-width: 0;
+  padding: 17px;
+}
+
+.renewal-stat-card p {
+  min-height: 34px;
+  margin: 11px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.renewal-stat-card h2 {
+  margin: 5px 0 0;
+  color: #1e293b;
+  font-size: 25px;
+}
+
+.renewal-stat-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.renewal-tone-neutral { background: #e5e7eb; color: #475569; }
+.renewal-tone-blue { background: #dbeafe; color: #1d4ed8; }
+.renewal-tone-amber { background: #fef3c7; color: #b45309; }
+.renewal-tone-red { background: #fee2e2; color: #b91c1c; }
+
+.renewal-summary-note,
+.renewal-summary-scope {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.renewal-summary-scope {
+  margin-bottom: 16px;
+}
+
+.renewal-filters-card {
+  padding: 17px 19px;
+}
+
+.renewal-filters {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.7fr) repeat(5, minmax(125px, 1fr)) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.renewal-filter-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.renewal-filter-field > select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+  font-weight: 400;
+}
+
+.renewal-search-field .search-box {
+  box-sizing: border-box;
+  min-height: 40px;
+  max-width: none;
+}
+
+.renewal-search-field .search-box input {
+  min-width: 0;
+  padding: 9px 0;
+  font-size: 12px;
+}
+
+.renewal-clear-button {
+  min-height: 40px;
+  padding: 8px 11px;
+  white-space: nowrap;
+}
+
+.renewal-options-error {
+  margin-top: 12px;
+  color: #b45309;
+  font-size: 12px;
+}
+
+.renewal-table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.renewal-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.renewal-table-heading h2 {
+  margin: 0 0 4px;
+  color: #1e293b;
+  font-size: 18px;
+}
+
+.renewal-table-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.renewal-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.renewal-table {
+  width: 100%;
+  min-width: 1240px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  color: #334155;
+  font-size: 12px;
+}
+
+.renewal-table th,
+.renewal-table td {
+  height: 60px;
+  padding: 10px 11px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.renewal-table th {
+  height: 44px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.renewal-table tbody tr:hover { background: #f8fafc; }
+.renewal-table td small { display: block; margin-top: 4px; color: #64748b; font-size: 11px; }
+.renewal-table th:nth-child(1), .renewal-table td:nth-child(1) { width: 110px; }
+.renewal-table th:nth-child(2), .renewal-table td:nth-child(2) { width: 135px; }
+.renewal-table th:nth-child(3), .renewal-table td:nth-child(3) { width: 145px; }
+.renewal-table th:nth-child(4), .renewal-table td:nth-child(4) { width: 150px; }
+.renewal-table th:nth-child(5), .renewal-table td:nth-child(5) { width: 110px; }
+.renewal-table th:nth-child(6), .renewal-table td:nth-child(6) { width: 125px; }
+.renewal-table th:nth-child(7), .renewal-table td:nth-child(7) { width: 120px; }
+.renewal-table th:nth-child(8), .renewal-table td:nth-child(8) { width: 100px; }
+.renewal-table th:nth-child(9), .renewal-table td:nth-child(9) { width: 145px; }
+.renewal-table th:nth-child(10), .renewal-table td:nth-child(10) { width: 100px; }
+
+.renewal-cell-truncate {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.renewal-lease-number {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.renewal-priority,
+.renewal-stage {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.renewal-priority-low,
+.renewal-priority-unprioritized { background: #e5e7eb; color: #475569; }
+.renewal-priority-medium { background: #dbeafe; color: #1d4ed8; }
+.renewal-priority-high { background: #fef3c7; color: #92400e; }
+.renewal-priority-urgent,
+.renewal-priority-overdue { background: #fee2e2; color: #b91c1c; }
+.renewal-stage-effective { background: #dcfce7; color: #166534; }
+.renewal-stage-scheduled { background: #ede9fe; color: #6d28d9; }
+.renewal-overdue-text { color: #b91c1c; }
+.renewal-successor-summary strong,
+.renewal-successor-summary small { display: block; }
+.renewal-no-successor { color: #64748b; }
+
+.renewal-details-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 6px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #334155;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.renewal-details-button:hover { background: #f1f5f9; }
+
+.renewal-pagination {
+  min-height: 60px;
+  margin: 0;
+  padding: 12px 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.renewal-pagination button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 35px;
+}
+
+.renewal-state {
+  display: flex;
+  min-height: 180px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: #64748b;
+  text-align: center;
+}
+
+.renewal-error-state { color: #b91c1c; }
+.renewal-error-state p { margin: 0; }
+.renewal-empty { padding: 38px 20px; }
+.renewal-empty h3 { margin: 10px 0 5px; color: #334155; }
+.renewal-empty p { max-width: 500px; margin: 0 auto 15px; font-size: 13px; line-height: 1.5; }
+.renewal-empty .renewal-max-window-note { margin-top: 12px; color: #64748b; }
+.renewal-empty label { display: inline-flex; align-items: center; gap: 9px; color: #334155; font-size: 12px; }
+.renewal-empty select { min-height: 36px; padding: 6px 9px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #1e293b; }
+
+.renewal-modal-overlay { z-index: 300; }
+.renewal-details-modal { max-width: 650px; }
+.renewal-details-modal .modal-header { margin-bottom: 18px; }
+.renewal-details-modal .modal-header p { margin: 5px 0 0; color: #64748b; font-size: 13px; }
+
+.renewal-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.renewal-detail-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 11px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+}
+
+.renewal-detail-item span { color: #64748b; font-size: 11px; }
+.renewal-detail-item strong { color: #1e293b; font-size: 13px; overflow-wrap: anywhere; }
+
+.renewal-successor-detail,
+.renewal-no-successor-detail {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.renewal-successor-detail h3 { margin: 0 0 10px; color: #1e293b; font-size: 14px; }
+.renewal-successor-detail dl { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 12px; margin: 0; font-size: 12px; }
+.renewal-successor-detail dt { color: #64748b; font-weight: 600; }
+.renewal-successor-detail dd { min-width: 0; margin: 0; color: #1e293b; overflow-wrap: anywhere; }
+.renewal-no-successor-detail { color: #64748b; font-size: 12px; }
+
+.renewal-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.renewal-modal-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+@media (max-width: 1250px) {
+  .renewal-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .renewal-filters { grid-template-columns: repeat(4, minmax(130px, 1fr)); }
+  .renewal-search-field { grid-column: span 2; }
+  .renewal-clear-button { justify-self: start; }
+}
+
+@media (max-width: 760px) {
+  .renewal-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .renewal-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .renewal-search-field { grid-column: 1 / -1; }
+}
+
+@media (max-width: 480px) {
+  .renewal-stats,
+  .renewal-filters,
+  .renewal-detail-grid { grid-template-columns: 1fr; }
+  .renewal-search-field { grid-column: auto; }
+  .renewal-stat-card p { min-height: 0; }
+  .renewal-empty label { align-items: flex-start; flex-direction: column; }
+  .renewal-successor-detail dl { grid-template-columns: 1fr; gap: 3px; }
+  .renewal-successor-detail dd { margin-bottom: 7px; }
+  .renewal-pagination { justify-content: center; gap: 8px; }
+  .renewal-pagination button { padding: 7px 9px; }
+}

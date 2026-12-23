@@ -1,0 +1,35 @@
+[Unit]
+Description=OmniProperties Django API (Gunicorn)
+Wants=network-online.target postgresql.service
+After=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=omniteckno
+Group=www-data
+WorkingDirectory=/srv/omniteckno/current/backend
+EnvironmentFile=/etc/omniteckno/production.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/srv/omniteckno/current/backend/venv/bin/gunicorn --config /etc/omniteckno/gunicorn.conf.py config.wsgi:application
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+UMask=0027
+StateDirectory=omniteckno
+StateDirectoryMode=0750
+StandardOutput=journal
+StandardError=journal
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

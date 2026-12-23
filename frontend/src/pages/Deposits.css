@@ -1,0 +1,368 @@
+.deposits-page {
+  width: 100%;
+}
+
+.deposit-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.deposit-stat-card {
+  min-width: 0;
+}
+
+.deposit-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.deposit-toolbar .search-box {
+  flex: 1;
+  max-width: 520px;
+}
+
+.deposit-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.deposit-filter select,
+.deposit-form-field input,
+.deposit-form-field select,
+.deposit-form-field textarea {
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1f2937;
+  font: inherit;
+  font-size: 14px;
+}
+
+.deposit-filter select:focus,
+.deposit-form-field input:focus,
+.deposit-form-field select:focus,
+.deposit-form-field textarea:focus {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.deposit-result-count {
+  color: #64748b;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.deposit-table {
+  min-width: 1180px;
+}
+
+.deposit-table-message {
+  padding: 28px 16px !important;
+  color: #64748b;
+  text-align: center;
+}
+
+.deposit-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.deposit-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 33px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.deposit-status {
+  display: inline-flex;
+  white-space: nowrap;
+  text-transform: none;
+}
+
+.deposit-status-not_required {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.deposit-status-unpaid {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.deposit-status-partially_paid {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.deposit-status-paid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.deposit-status-partially_settled {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.deposit-status-settled {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.deposit-modal-overlay {
+  align-items: flex-start;
+  overflow-y: auto;
+}
+
+.deposit-detail-modal {
+  max-width: 850px;
+  margin: auto;
+}
+
+.deposit-detail-modal .modal-header {
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.deposit-detail-modal .modal-header p {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.deposit-loading {
+  padding: 18px 0;
+  color: #64748b;
+}
+
+.deposit-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.deposit-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.deposit-detail-item span,
+.deposit-history-item small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.deposit-detail-item strong {
+  color: #1e293b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.deposit-history,
+.deposit-transaction-section {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.deposit-history h3,
+.deposit-transaction-section h3 {
+  margin: 0 0 13px;
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.deposit-empty-history {
+  margin: 0;
+  padding: 14px;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.deposit-history-list {
+  display: grid;
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.deposit-history-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.deposit-history-item > div:first-child,
+.deposit-history-meta {
+  display: grid;
+  gap: 6px;
+}
+
+.deposit-history-item strong {
+  color: #1e293b;
+  font-size: 13px;
+}
+
+.deposit-history-meta {
+  color: #475569;
+  font-size: 12px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.deposit-info-note {
+  margin: 0;
+  padding: 12px;
+  border-radius: 7px;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.deposit-transaction-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.deposit-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.deposit-form-field input,
+.deposit-form-field select,
+.deposit-form-field textarea {
+  width: 100%;
+}
+
+.deposit-form-field textarea {
+  resize: vertical;
+}
+
+.deposit-form-field small {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.deposit-form-full {
+  grid-column: 1 / -1;
+}
+
+.deposit-submit-button {
+  margin-top: 17px;
+}
+
+.deposits-page button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.deposits-page button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 1000px) {
+  .deposit-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .deposit-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .deposit-toolbar .search-box {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .deposit-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .deposit-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .deposit-filter {
+    justify-content: space-between;
+  }
+
+  .deposit-filter select {
+    flex: 1;
+    max-width: 250px;
+  }
+
+  .deposit-result-count {
+    align-self: flex-end;
+  }
+
+  .deposit-detail-grid,
+  .deposit-transaction-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .deposit-form-full {
+    grid-column: auto;
+  }
+
+  .deposit-history-item {
+    flex-direction: column;
+  }
+
+  .deposit-history-meta {
+    text-align: left;
+  }
+
+  .deposit-detail-modal .modal-header {
+    align-items: flex-start;
+  }
+}

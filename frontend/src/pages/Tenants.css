@@ -1,0 +1,246 @@
+.tenants-page {
+  width: 100%;
+}
+
+.tenant-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tenant-stat-card {
+  min-width: 0;
+}
+
+.tenant-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.tenant-toolbar .search-box {
+  flex: 1;
+  max-width: 440px;
+}
+
+.tenant-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+}
+
+.tenant-filter select,
+.tenant-form-field select {
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1f2937;
+  font: inherit;
+}
+
+.tenant-result-count {
+  color: #64748b;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tenant-table {
+  min-width: 850px;
+}
+
+.tenant-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tenant-actions button,
+.tenant-status-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tenant-status-button {
+  border: 1px solid #fecaca;
+  background: #ffffff;
+  color: #b91c1c;
+  cursor: pointer;
+}
+
+.tenant-status-button:hover {
+  background: #fff1f2;
+}
+
+.tenant-status-button.reactivate {
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.tenant-status-button.reactivate:hover {
+  background: #f0fdf4;
+}
+
+.tenant-status-button:disabled,
+.tenant-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.tenant-loading {
+  padding: 24px 0;
+  color: #64748b;
+}
+
+.tenant-details-card {
+  margin-bottom: 22px;
+}
+
+.tenant-details-card .application-details-header p {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.tenant-detail-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.tenant-convert-modal {
+  max-width: 620px;
+}
+
+.tenant-convert-modal .modal-header {
+  align-items: flex-start;
+}
+
+.tenant-convert-modal .modal-header p {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.tenant-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tenant-form-field label {
+  margin: 0;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tenant-form-field select {
+  width: 100%;
+}
+
+.tenant-form-field select:focus,
+.tenant-filter select:focus {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.tenant-applicant-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.tenant-applicant-preview > span,
+.tenant-applicant-preview small {
+  color: #64748b;
+}
+
+.tenant-applicant-preview small {
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.tenant-app-empty {
+  padding: 20px 10px 10px;
+}
+
+.tenant-app-empty h3 {
+  margin-bottom: 5px;
+  color: #334155;
+}
+
+.tenant-app-empty p {
+  max-width: 430px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.tenants-page button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .tenant-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .tenant-toolbar .search-box {
+    max-width: none;
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .tenant-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .tenant-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .tenant-filter {
+    justify-content: space-between;
+  }
+
+  .tenant-filter select {
+    flex: 1;
+    max-width: 220px;
+  }
+
+  .tenant-result-count {
+    align-self: flex-end;
+  }
+
+  .tenant-details-card .application-details-header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

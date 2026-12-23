@@ -1,0 +1,12 @@
+[Unit]
+Description=Run OmniProperties lease processing daily
+
+[Timer]
+OnCalendar=*-*-* 00:05:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+AccuracySec=1m
+Unit=omniteckno-process-leases.service
+
+[Install]
+WantedBy=timers.target

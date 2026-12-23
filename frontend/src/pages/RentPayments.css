@@ -1,0 +1,396 @@
+.rent-payments-page {
+  width: 100%;
+}
+
+.rent-payment-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rent-payment-stat {
+  min-width: 0;
+}
+
+.rent-stat-breakdown {
+  display: block;
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.rent-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.6fr) repeat(4, minmax(130px, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rent-filters .search-box {
+  max-width: none;
+}
+
+.rent-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rent-filter-field select,
+.rent-filter-field input,
+.rent-form-field input,
+.rent-form-field textarea {
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1f2937;
+  font: inherit;
+  font-size: 14px;
+}
+
+.rent-filter-field select:focus,
+.rent-filter-field input:focus,
+.rent-form-field input:focus,
+.rent-form-field textarea:focus {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.rent-clear-button {
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+.rent-result-count {
+  grid-column: 1 / -1;
+  justify-self: end;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.rent-schedule-table {
+  min-width: 1370px;
+}
+
+.rent-table-message {
+  padding: 28px 16px !important;
+  color: #64748b;
+  text-align: center;
+}
+
+.rent-status {
+  display: inline-flex;
+  white-space: nowrap;
+  text-transform: none;
+}
+
+.rent-status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.rent-status-partially_paid {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.rent-status-paid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.rent-status-overdue {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.rent-status-cancelled {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.rent-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.rent-row-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 33px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.rent-pay-action {
+  border: 1px solid transparent;
+  background: var(--primary);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.rent-pay-action:hover {
+  background: var(--button-bg-hover);
+}
+
+.rent-modal-overlay {
+  align-items: flex-start;
+  overflow-y: auto;
+}
+
+.rent-detail-modal {
+  max-width: 900px;
+  margin: auto;
+}
+
+.rent-detail-modal .modal-header {
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.rent-detail-modal .modal-header p {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.rent-loading {
+  padding: 18px 0;
+  color: #64748b;
+}
+
+.rent-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rent-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.rent-detail-item span,
+.rent-history-item small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.rent-detail-item strong {
+  color: #1e293b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.rent-cancellation-reason {
+  grid-column: span 2;
+}
+
+.rent-progress-section,
+.rent-history,
+.rent-payment-form-section {
+  margin-top: 23px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.rent-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+  color: #334155;
+  font-size: 13px;
+}
+
+.rent-progress-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.rent-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #1d4ed8;
+  transition: width 0.2s ease;
+}
+
+.rent-history h3,
+.rent-payment-form-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 13px;
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.rent-empty-history,
+.rent-info-note {
+  margin: 0;
+  padding: 12px;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rent-history-list {
+  display: grid;
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.rent-history-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.rent-history-item > div:first-child,
+.rent-history-meta {
+  display: grid;
+  gap: 6px;
+}
+
+.rent-history-item strong {
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.rent-history-meta {
+  color: #475569;
+  font-size: 12px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.rent-payment-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rent-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rent-form-field textarea {
+  resize: vertical;
+}
+
+.rent-form-field small {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.rent-form-full {
+  grid-column: 1 / -1;
+}
+
+.rent-submit-button {
+  margin-top: 16px;
+}
+
+.rent-payments-page button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.rent-payments-page button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 1200px) {
+  .rent-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rent-filters .search-box {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1000px) {
+  .rent-payment-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .rent-payment-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .rent-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .rent-filters .search-box {
+    grid-column: auto;
+  }
+
+  .rent-result-count {
+    grid-column: auto;
+    justify-self: end;
+  }
+
+  .rent-detail-grid,
+  .rent-payment-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rent-form-full,
+  .rent-cancellation-reason {
+    grid-column: auto;
+  }
+
+  .rent-history-item {
+    flex-direction: column;
+  }
+
+  .rent-history-meta {
+    text-align: left;
+  }
+
+  .rent-progress-label {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

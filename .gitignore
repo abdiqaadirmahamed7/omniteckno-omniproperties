@@ -1,0 +1,48 @@
+# Python
+venv/
+**/venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.qa-credentials*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.dump
+*.backup
+*.bak
+*.sql
+*.sql.gz
+*.tar
+*.tar.gz
+backups/
+database-backups/
+**/staticfiles/
+**/media/
+
+# React
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editors
+.vscode/
+.idea/
+
+# Logs
+*.log
+.DS_Store

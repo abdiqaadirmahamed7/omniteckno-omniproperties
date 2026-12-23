@@ -1,0 +1,304 @@
+.leases-page {
+  width: 100%;
+}
+
+.lease-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lease-stat-card {
+  min-width: 0;
+}
+
+.lease-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.7fr) repeat(4, minmax(125px, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.lease-filters .search-box {
+  max-width: none;
+}
+
+.lease-filters label,
+.lease-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.lease-filters label > span,
+.lease-field label,
+.lease-field-label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lease-filters select,
+.lease-field input,
+.lease-field select,
+.lease-field textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1f2937;
+  font: inherit;
+  font-size: 14px;
+}
+
+.lease-field textarea {
+  resize: vertical;
+}
+
+.lease-filters select:focus,
+.lease-field input:focus,
+.lease-field select:focus,
+.lease-field textarea:focus {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.lease-result-count {
+  align-self: center;
+  color: #64748b;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.lease-filter-warning {
+  margin: 0 0 14px;
+  color: #92400e;
+  font-size: 13px;
+}
+
+.lease-table {
+  min-width: 1120px;
+}
+
+.lease-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.lease-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 33px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.lease-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.lease-action-primary,
+.lease-action-danger {
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.lease-action-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.lease-action-primary:hover {
+  background: var(--button-bg-hover);
+}
+
+.lease-action-danger {
+  border-color: #fecaca !important;
+  background: #ffffff;
+  color: #b91c1c;
+}
+
+.lease-action-danger:hover {
+  background: #fff1f2;
+}
+
+.status-draft {
+  background: #fef3c7;
+  color: #92400e;
+  text-transform: capitalize;
+}
+
+.status-scheduled {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-expired {
+  background: #e5e7eb;
+  color: #475569;
+  text-transform: capitalize;
+}
+
+.status-terminated {
+  background: #fee2e2;
+  color: #991b1b;
+  text-transform: capitalize;
+}
+
+.status-active {
+  text-transform: capitalize;
+}
+
+.lease-loading {
+  padding: 24px 0;
+  color: #64748b;
+}
+
+.lease-details-card {
+  margin-bottom: 22px;
+}
+
+.lease-details-card .application-details-header p {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.lease-details-card .application-detail strong {
+  white-space: pre-wrap;
+}
+
+.lease-scheduled-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px;
+  border-radius: 7px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lease-form-modal {
+  max-width: 760px;
+}
+
+.lease-form-modal .modal-header {
+  align-items: flex-start;
+}
+
+.lease-form-modal .modal-header p {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lease-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.lease-full-width {
+  grid-column: 1 / -1;
+}
+
+.lease-field small {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.lease-readonly-value {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 10px 11px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.lease-draft-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 7px;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lease-draft-notice svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.leases-page button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1100px) {
+  .lease-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lease-filters .search-box {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .lease-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lease-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .lease-filters .search-box {
+    grid-column: auto;
+  }
+
+  .lease-result-count {
+    justify-self: end;
+  }
+
+  .lease-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .lease-full-width {
+    grid-column: auto;
+  }
+
+  .lease-details-card .application-details-header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .lease-stats {
+    grid-template-columns: 1fr;
+  }
+}
