@@ -25,21 +25,21 @@ import {
 } from "lucide-react";
 
 const menuItems = [
-  { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard, managementOnly: true },
-  { name: "Properties", path: "/properties", icon: Building2, managementOnly: true },
-  { name: "Units", path: "/units", icon: DoorOpen, managementOnly: true },
-  { name: "Availability Calendar", path: "/availability", icon: CalendarDays, managementOnly: true },
-  { name: "Listings", path: "/listings", icon: List, managementOnly: true },
-  { name: "Applications", path: "/applications", icon: ClipboardList, tenantVisible: true },
-  { name: "Browse Listings", path: "/browse-listings", icon: Search, tenantVisible: true, tenantOnly: true },
-  { name: "Tenants", path: "/tenants", icon: Users, tenantVisible: true },
-  { name: "Leases", path: "/leases", icon: FileText, tenantVisible: true },
-  { name: "Lease Renewal Alerts", path: "/renewal-alerts", icon: CalendarClock, managementOnly: true },
-  { name: "Security Deposits", path: "/deposits", icon: Wallet, tenantVisible: true },
-  { name: "Rent & Payments", path: "/rent-payments", icon: CreditCard, tenantVisible: true },
-  { name: "Invoices & Receipts", path: "/invoices-receipts", icon: ReceiptText, tenantVisible: true },
-  { name: "Maintenance", path: "/maintenance", icon: Wrench, tenantVisible: true },
-  { name: "Occupancy Reports", path: "/occupancy-reports", icon: ChartNoAxesCombined, managementOnly: true },
+  { section: "Workspace", name: "Dashboard", path: "/dashboard", icon: LayoutDashboard, managementOnly: true },
+  { section: "Portfolio", name: "Properties", path: "/properties", icon: Building2, managementOnly: true },
+  { section: "Portfolio", name: "Units", path: "/units", icon: DoorOpen, managementOnly: true },
+  { section: "Portfolio", name: "Availability Calendar", path: "/availability", icon: CalendarDays, managementOnly: true },
+  { section: "Leasing", name: "Listings", path: "/listings", icon: List, managementOnly: true },
+  { section: "Leasing", name: "Applications", path: "/applications", icon: ClipboardList, tenantVisible: true },
+  { section: "Leasing", name: "Browse Listings", path: "/browse-listings", icon: Search, tenantVisible: true, tenantOnly: true },
+  { section: "Leasing", name: "Tenants", path: "/tenants", icon: Users, tenantVisible: true },
+  { section: "Leasing", name: "Leases", path: "/leases", icon: FileText, tenantVisible: true },
+  { section: "Operations", name: "Lease Renewal Alerts", path: "/renewal-alerts", icon: CalendarClock, managementOnly: true },
+  { section: "Finance", name: "Security Deposits", path: "/deposits", icon: Wallet, tenantVisible: true },
+  { section: "Finance", name: "Rent & Payments", path: "/rent-payments", icon: CreditCard, tenantVisible: true },
+  { section: "Finance", name: "Invoices & Receipts", path: "/invoices-receipts", icon: ReceiptText, tenantVisible: true },
+  { section: "Operations", name: "Maintenance", path: "/maintenance", icon: Wrench, tenantVisible: true },
+  { section: "Reports", name: "Occupancy Reports", path: "/occupancy-reports", icon: ChartNoAxesCombined, managementOnly: true },
 ];
 
 function DashboardLayout({ children }) {
@@ -77,18 +77,13 @@ function DashboardLayout({ children }) {
         </div>
 
         <nav className="sidebar-nav">
-          {visibleMenuItems.map(({ name, path, icon: Icon }) => (
-            <NavLink
-              key={path}
-              to={path}
-              onClick={() => setSidebarOpen(false)}
-              className={({ isActive }) =>
-                `nav-item ${isActive ? "active" : ""}`
-              }
-            >
-              <Icon size={19} />
-              <span>{name}</span>
-            </NavLink>
+          {visibleMenuItems.map(({ section, name, path, icon: Icon }, index) => (
+            <div className="nav-group" key={path}>
+              {(index === 0 || visibleMenuItems[index - 1].section !== section) && <div className="nav-section-label">{section}</div>}
+              <NavLink to={path} onClick={() => setSidebarOpen(false)} className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}>
+                <Icon size={19} /><span>{name}</span>
+              </NavLink>
+            </div>
           ))}
         </nav>
 

@@ -46,3 +46,5 @@ pnpm-debug.log*
 # Logs
 *.log
 .DS_Store
+# Local rehearsal certificates
+deploy/rehearsal/certs/

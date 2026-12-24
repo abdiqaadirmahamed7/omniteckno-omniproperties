@@ -9,6 +9,8 @@
 .dashboard-property-select { display: flex; min-width: 220px; flex-direction: column; gap: 5px; margin: 0; color: #475569; font-size: 11px; }
 .dashboard-property-select select { width: 100%; min-height: 39px; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; color: #1e293b; font: inherit; font-size: 13px; }
 .dash-refresh-button { display: inline-flex; min-height: 39px; align-items: center; justify-content: center; gap: 7px; padding: 8px 13px; white-space: nowrap; font-size: 13px; }
+.dash-create-button { display: inline-flex; min-height: 39px; align-items: center; justify-content: center; gap: 7px; padding: 8px 13px; border-radius: 7px; background: #00aeef; color: #06253e; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.dash-create-button:hover { background: #13bdf5; }
 .dashboard-date-row { display: flex; grid-column: 1 / -1; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding-top: 12px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 12px; }
 .dashboard-date-row strong { color: #334155; }
 .dashboard-updated { margin-left: auto; }
@@ -32,6 +34,14 @@
 
 .dash-content-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 15px; }
 .dash-panel { min-width: 0; margin: 0; padding: 17px 18px; }
+.dash-trend-panel { grid-column: 1 / -1; }
+.dash-trend-chart-wrap { width: 100%; overflow-x: auto; padding-top: 4px; }
+.dash-trend-chart { display: block; width: 100%; min-width: 560px; height: 190px; }
+.dash-trend-grid { stroke: #e3ebf2; stroke-width: 1; }
+.dash-trend-axis { fill: #8aa0b5; font-size: 10px; }
+.dash-trend-line { fill: none; stroke: #00aeef; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dash-trend-point { fill: #fff; stroke: #00aeef; stroke-width: 2; }
+.dash-trend-empty { display: grid; min-height: 190px; place-items: center; color: #64748b; font-size: 12px; }
 .dash-panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .dash-panel-heading h2 { margin: 0 0 4px; color: #1e293b; font-size: 16px; }
 .dash-panel-heading p { margin: 0; color: #64748b; font-size: 11px; line-height: 1.45; }
@@ -211,6 +221,7 @@
   .dashboard-welcome { grid-template-columns: minmax(0, 1fr); }
   .dashboard-controls { align-items: stretch; flex-direction: column; }
   .dashboard-property-select { min-width: 0; }
+  .dash-create-button,
   .dash-refresh-button { align-self: flex-start; }
   .dashboard-date-row { align-items: flex-start; flex-direction: column; gap: 6px; }
   .dashboard-updated { margin-left: 0; }

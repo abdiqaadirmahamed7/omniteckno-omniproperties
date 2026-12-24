@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import {
   Activity, AlertTriangle, Building2, CalendarClock, CheckCircle2, ChevronDown,
   CircleDollarSign, ClipboardList, CreditCard, DoorOpen, FileText, Home,
-  RefreshCw, ShieldAlert, Users, Wallet, Wrench,
+  Plus, RefreshCw, ShieldAlert, Users, Wallet, Wrench,
 } from "lucide-react";
 import api from "../api/client";
 import { useAuth } from "../context/useAuth";
@@ -107,6 +107,24 @@ function OccupancyDonut({ portfolio }) {
   </div>;
 }
 
+function OccupancyTrendMini({ buckets = [], loading }) {
+  if (loading) return <div className="dash-trend-empty">Loading trend data…</div>;
+  const points = buckets.filter((bucket) => bucket.occupancy_rate_excluding_maintenance !== null && bucket.occupancy_rate_excluding_maintenance !== undefined);
+  if (!points.length) return <div className="dash-trend-empty">No occupancy trend data is available for this period.</div>;
+  const width = 620;
+  const height = 180;
+  const left = 28;
+  const right = width - 10;
+  const top = 14;
+  const bottom = height - 28;
+  const x = (index) => left + (points.length === 1 ? 0 : (right - left) * index / (points.length - 1));
+  const y = (value) => bottom - (Math.max(0, Math.min(100, Number(value))) / 100) * (bottom - top);
+  const line = points.map((point, index) => `${x(index)},${y(point.occupancy_rate_excluding_maintenance)}`).join(" ");
+  const area = `${left},${bottom} ${line} ${right},${bottom}`;
+  const labelStep = Math.max(1, Math.ceil(points.length / 5));
+  return <div className="dash-trend-chart-wrap"><svg className="dash-trend-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Occupancy trend chart"><defs><linearGradient id="dashTrendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#00AEEF" stopOpacity=".28" /><stop offset="1" stopColor="#00AEEF" stopOpacity=".03" /></linearGradient></defs>{[0, 50, 100].map((value) => <g key={value}><line x1={left} x2={right} y1={y(value)} y2={y(value)} className="dash-trend-grid" /><text x={left - 7} y={y(value) + 4} textAnchor="end" className="dash-trend-axis">{value}%</text></g>)}<polygon points={area} fill="url(#dashTrendFill)" /><polyline points={line} className="dash-trend-line" />{points.map((point, index) => <circle key={`${point.bucket}-${index}`} cx={x(index)} cy={y(point.occupancy_rate_excluding_maintenance)} r="3.5" className="dash-trend-point"><title>{point.bucket}: {Number(point.occupancy_rate_excluding_maintenance).toFixed(1)}%</title></circle>)}{points.map((point, index) => (index % labelStep === 0 || index === points.length - 1) && <text key={`label-${point.bucket}-${index}`} x={x(index)} y={bottom + 20} textAnchor="middle" className="dash-trend-axis">{point.bucket}</text>)}</svg></div>;
+}
+
 function LoadingDashboard() {
   return <div className="dashboard-loading" aria-label="Loading dashboard" aria-busy="true">
     <div className="dash-skeleton-heading" />
@@ -127,6 +145,8 @@ function Dashboard() {
   const [reload, setReload] = useState(0);
   const [lastUpdated, setLastUpdated] = useState(null);
   const [showAllActivity, setShowAllActivity] = useState(false);
+  const [trendData, setTrendData] = useState(null);
+  const [trendLoading, setTrendLoading] = useState(false);
 
   useEffect(() => {
     if (!isManager) return undefined;
@@ -163,6 +183,17 @@ function Dashboard() {
       }
     }
     loadDashboard();
+    return () => controller.abort();
+  }, [isManager, property, reload]);
+
+  useEffect(() => {
+    if (!isManager) return undefined;
+    const controller = new AbortController();
+    setTrendLoading(true);
+    api.get("occupancy-reports/trends/", { params: { granularity: "monthly", ...(property ? { property } : {}) }, signal: controller.signal })
+      .then((response) => { if (!controller.signal.aborted) setTrendData(response.data); })
+      .catch(() => { if (!controller.signal.aborted) setTrendData(null); })
+      .finally(() => { if (!controller.signal.aborted) setTrendLoading(false); });
     return () => controller.abort();
   }, [isManager, property, reload]);
 
@@ -226,9 +257,10 @@ function Dashboard() {
 
   return <div className="dashboard-page">
     <header className="dashboard-welcome">
-      <div className="dashboard-welcome-copy"><span className="dashboard-eyebrow">Portfolio overview</span><h1>Dashboard</h1><p>Welcome back, {user?.username || "User"}. Here’s your property portfolio at a glance.</p></div>
+      <div className="dashboard-welcome-copy"><span className="dashboard-eyebrow">Management / Portfolio</span><h1>Portfolio overview</h1><p>Welcome back, {user?.username || "User"}. Here’s your property portfolio at a glance.</p></div>
       <div className="dashboard-controls">
         <label className="dashboard-property-select"><span>Property scope</span><select aria-label="Select dashboard property" value={property} onChange={(event) => setProperty(event.target.value)}><option value="">All authorized properties</option>{properties.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}</select></label>
+        <Link className="dash-create-button" to="/leases"><Plus size={16} /> Create lease</Link>
         <button className="dash-refresh-button" type="button" onClick={() => setReload((current) => current + 1)} disabled={loading}><RefreshCw size={16} className={loading ? "dash-spin" : ""} />{loading ? "Refreshing" : "Refresh"}</button>
       </div>
       <div className="dashboard-date-row"><span>{property ? `Showing ${properties.find((item) => String(item.id) === property)?.name || "selected property"}` : "Showing all properties in your authorized scope"}</span><span>Server date: <strong>{data ? dateOnly(data.server_date) : "—"}</strong></span>{lastUpdated && <span className="dashboard-updated">Updated {dateTime(lastUpdated)}</span>}</div>
@@ -246,6 +278,7 @@ function Dashboard() {
       {Number(portfolio?.total_properties || 0) === 0 && <div className="dash-empty-portfolio"><Building2 size={25} /><div><strong>No properties in this scope</strong><p>There are no authorized properties matching the current selection.</p></div></div>}
 
       <div className="dash-content-grid">
+        <section className="content-card dash-panel dash-trend-panel"><div className="dash-panel-heading"><div><h2>Occupancy trend</h2><p>Maintenance-adjusted occupancy across the selected portfolio</p></div><Link to="/occupancy-reports">View reports</Link></div><OccupancyTrendMini buckets={trendData?.buckets} loading={trendLoading} /></section>
         <section className="content-card dash-panel dash-occupancy-panel"><div className="dash-panel-heading"><div><h2>Occupancy overview</h2><p>Current stored unit status across the selected portfolio</p></div><Link to="/occupancy-reports">Occupancy reports</Link></div>
           <OccupancyDonut portfolio={portfolio} />
           <div className="dash-occupancy-extra"><div><span>Maintenance-adjusted occupancy</span><strong>{percent(portfolio?.occupancy_rate_excluding_maintenance)}</strong></div><div><span>Availability conflicts</span><strong className={Number(portfolio?.units_with_availability_conflicts) ? "dash-warn-text" : ""}>{number(portfolio?.units_with_availability_conflicts)}</strong></div><div><span>Unit status discrepancies</span><strong>{number(portfolio?.unit_status_discrepancies)}</strong></div></div>

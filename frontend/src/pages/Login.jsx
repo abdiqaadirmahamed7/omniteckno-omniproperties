@@ -42,9 +42,16 @@ function Login() {
   };
 
   return <main className="login-page">
+    <section className="login-brand-panel" aria-label="OmniTeckno brand">
+      <div className="login-brand-mark"><img src={omnitecknoLogo} alt="OmniTeckno company logo" /></div>
+      <span className="login-brand-kicker">OmniTeckno · Property operations</span>
+      <h1>Property operations,<br /><em>with clarity.</em></h1>
+      <p>Secure portfolio management, accountable workflows and trusted operational visibility.</p>
+      <div className="login-brand-rule" />
+      <small>OMNIPROPERTIES / SECURE WORKSPACE</small>
+    </section>
     <section className="login-card" aria-labelledby="login-title">
-      <div className="login-logo-frame"><img src={omnitecknoLogo} alt="OmniTeckno company logo" /></div>
-      <div className="login-heading"><span className="login-kicker">Property operations platform</span><h1 id="login-title">OmniProperties</h1><p>Property Management System</p></div>
+      <div className="login-heading"><span className="login-kicker">Welcome back</span><h1 id="login-title">Sign in to OmniProperties</h1><p>Access your property management workspace.</p></div>
       <form onSubmit={handleSubmit} aria-busy={loading}>
         {expiredMessage && <div className="login-error" role="status">Your session expired. Sign in again to continue.</div>}
         {error && <div className="login-error" role="alert">{error}</div>}
@@ -52,7 +59,7 @@ function Login() {
         <div className="login-field"><label htmlFor="password">Password</label><div className="login-password-wrap"><input id="password" name="password" type={showPassword ? "text" : "password"} value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required disabled={loading} /><button className="login-password-toggle" type="button" aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)} disabled={loading}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div></div>
         <button className="login-submit" type="submit" disabled={loading}>{loading ? <><LoaderCircle className="login-spinner" size={18} /> Signing in…</> : <><LockKeyhole size={17} /> Sign in</>}</button>
       </form>
-      <footer>Secure access for your property management workspace.</footer>
+      <footer><LockKeyhole size={13} /> Secure access for your property management workspace.</footer>
     </section>
   </main>;
 }
