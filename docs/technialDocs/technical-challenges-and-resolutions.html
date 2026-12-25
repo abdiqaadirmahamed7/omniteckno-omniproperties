@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OmniProperties technical challenges and engineering resolutions">
+  <title>OmniProperties | Technical Challenges and Resolutions</title>
+  <link rel="stylesheet" href="technical-documentation.css">
+  <style>
+    .challenge { border-left: 5px solid #183b56; }
+    .challenge h3 { margin-bottom: .4rem; }
+    .label { display:inline-block; margin: .25rem .35rem .25rem 0; padding:.2rem .55rem; border-radius:999px; background:#e8f0f7; color:#183b56; font-size:.8rem; font-weight:700; }
+    .resolution { background:#f4fbf7; border:1px solid #b7dfc5; border-radius:9px; padding:14px 16px; }
+    .verification { background:#fff9ed; border:1px solid #f0d59a; border-radius:9px; padding:14px 16px; }
+    .scenario { background:#f7f9fc; border:1px solid #d9e2ec; border-radius:9px; padding:14px 16px; margin:12px 0; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="eyebrow">OmniTeckno · Engineering Case Study</div>
+      <h1>Technical Challenges and Resolutions</h1>
+      <p>This document explains the main engineering challenges I encountered while building OmniProperties and the practical decisions I made to resolve them across the React, Django REST Framework and PostgreSQL platform.</p>
+      <p><strong>Perspective:</strong> First-person implementation account · <strong>Scope:</strong> Complete platform</p>
+    </header>
+
+    <nav aria-label="Challenge sections">
+      <a href="#approach">Approach</a><a href="#backend">Backend</a><a href="#security">Security</a>
+      <a href="#finance">Finance</a><a href="#frontend">Frontend</a><a href="#deployment">Deployment</a><a href="#lessons">Lessons</a>
+    </nav>
+
+    <section id="approach">
+      <h2>1. How I approached the challenges</h2>
+      <p>I treated each feature as a business workflow rather than a screen. For every change I first inspected the existing models, serializers, permissions, URL conventions, tests and settings. I then implemented the smallest change that preserved existing behavior, put business rules on the server, added regression tests, and verified the result with system checks, migrations, API tests or a production build.</p>
+      <div class="grid">
+        <div class="card"><strong>Preserve existing modules</strong>I avoided replacing authentication or rewriting working property, application and lease behavior.</div>
+        <div class="card"><strong>Make invariants explicit</strong>I used serializer validation, service functions, database constraints and row locks together.</div>
+        <div class="card"><strong>Verify real flows</strong>I tested connected workflows instead of validating isolated forms only.</div>
+      </div>
+    </section>
+
+    <section id="backend">
+      <h2>2. Backend and domain-model challenges</h2>
+
+      <article class="challenge card">
+        <span class="label">Data integrity</span><span class="label">Applications → Tenants</span>
+        <h3>Challenge: safely converting an approved applicant into a tenant</h3>
+        <p>The conversion endpoint originally had to support a useful workflow without allowing a client to impersonate another applicant or modify copied identity information. It also had to preserve the application record and prevent a second tenant from being created for the same application.</p>
+        <div class="scenario"><strong>Example scenario:</strong> A tenant submits application <code>APP-104</code>. A manager clicks “Convert Applicant” twice because the first request is slow. Both requests contain only <code>{"application_id":104}</code>; neither can submit a different name or email.</div>
+        <div class="resolution"><strong>Resolution:</strong> I made the endpoint accept only <code>application_id</code>. The server loads the application, requires the approved status, copies full name, email and phone, and creates the tenant inside <code>transaction.atomic()</code>. A unique relationship and duplicate handling protect the workflow even when two requests race.</div>
+        <div class="scenario"><strong>Resolved flow:</strong> The first request creates one tenant using the approved applicant fields. The second receives a controlled duplicate error, while <code>APP-104</code> and its review history remain unchanged.</div>
+        <div class="verification"><strong>Verification:</strong> Tests cover approved conversion, pending/rejected applications, duplicate conversion and unauthorized property access.</div>
+      </article>
+
+      <article class="challenge card">
+        <span class="label">Lifecycle</span><span class="label">Concurrency</span>
+        <h3>Challenge: keeping lease lifecycle and unit occupancy consistent</h3>
+        <p>A lease can be drafted, activated, scheduled for the future, expired or terminated. A naïve implementation could mark a unit occupied too early, allow overlapping leases, or free a unit while another effective lease still exists.</p>
+        <div class="scenario"><strong>Example scenario:</strong> A manager creates a lease beginning next month for unit <code>QA-A-101</code>. A second manager tries to activate another lease for the same dates while the first activation is in progress.</div>
+        <div class="resolution"><strong>Resolution:</strong> I separated draft creation from activation. Activation locks the lease and unit, validates tenant/application/unit compatibility, checks overlaps, updates occupancy only when the start date is effective, and generates schedules atomically. Termination preserves history, cancels only eligible future unpaid schedules and recalculates occupancy based on other effective leases.</div>
+        <div class="scenario"><strong>Resolved flow:</strong> The future lease remains active/scheduled but the unit stays available today. The row lock serializes the competing activation; one lease succeeds and the overlapping request receives a validation error without changing occupancy.</div>
+        <div class="verification"><strong>Verification:</strong> Tests cover future dates, maintenance/unavailable units, overlap races, activation, termination, expiration and invalid transitions.</div>
+      </article>
+
+      <article class="challenge card">
+        <span class="label">Calendar logic</span><span class="label">Idempotency</span>
+        <h3>Challenge: generating correct monthly rent schedules</h3>
+        <p>Monthly schedules must work for February, leap years, short months and partial first/last periods. Re-running activation or the daily lifecycle command must not create duplicates.</p>
+        <div class="scenario"><strong>Example scenario:</strong> A lease starts on January 31 with payment day 31. February has no day 31, and the lifecycle command is accidentally run twice after a deployment restart.</div>
+        <div class="resolution"><strong>Resolution:</strong> I centralized month-boundary and payment-due-day calculations, clamp due days to the actual month length, document calendar-day proration, and enforce a unique lease/period constraint. Schedule generation is idempotent and runs inside the same activation transaction.</div>
+        <div class="scenario"><strong>Resolved flow:</strong> February’s due date becomes February 28 (or 29 in a leap year), the partial period is rounded according to the documented calendar-day policy, and the second command finds the existing period instead of inserting a duplicate.</div>
+        <div class="verification"><strong>Verification:</strong> Tests cover February, leap years, short months, partial-month proration and duplicate generation.</div>
+      </article>
+    </section>
+
+    <section id="finance">
+      <h2>3. Financial and document challenges</h2>
+
+      <article class="challenge card">
+        <span class="label">Financial controls</span><span class="label">Row locks</span>
+        <h3>Challenge: preventing inconsistent payments and deposit balances</h3>
+        <p>Rent payments and security-deposit transactions look similar in the UI but have different rules. Concurrent payments could otherwise overpay an obligation or refund more than the balance held.</p>
+        <div class="scenario"><strong>Example scenario:</strong> A rent schedule has 1,250 due and 1,000 already paid. Two browser tabs attempt to submit 200 at the same time; a manager also attempts a 400 refund from a deposit holding only 300.</div>
+        <div class="resolution"><strong>Resolution:</strong> I kept rent and deposits as separate domains, calculate totals from immutable transaction rows, lock the parent schedule/deposit with <code>select_for_update()</code>, and validate positive amounts, outstanding balance, settlement state and deduction reasons before saving. Historical rows cannot be edited or deleted through the API or admin.</div>
+        <div class="scenario"><strong>Resolved flow:</strong> One 200 payment is accepted, the other is evaluated against the newly locked balance and rejected if it would overpay. The 400 refund is rejected because it exceeds funds held; no financial history is altered.</div>
+        <div class="verification"><strong>Verification:</strong> Tests cover partial/full payments, overpayments, refunds, deductions, zero-required deposits, settlement restrictions and duplicate deposit prevention.</div>
+      </article>
+
+      <article class="challenge card">
+        <span class="label">Billing</span><span class="label">PDF</span>
+        <h3>Challenge: keeping invoices, receipts and PDFs historical and trustworthy</h3>
+        <p>Invoices and receipts must reflect payment history without becoming a second editable accounting system. PDF text also had to be safe and readable when values contained special characters or long document numbers.</p>
+        <div class="scenario"><strong>Example scenario:</strong> A tenant downloads a receipt after paying rent. The document number is long, the recorded user is a Django user object, and a tenant name contains an ampersand.</div>
+        <div class="resolution"><strong>Resolution:</strong> I generate read-only documents from rent-payment events, preserve recorded-by users, escape text before ReportLab rendering, render document number/date on separate lines, and expose downloads only through authenticated object-scoped endpoints. The frontend requests binary blobs and never places tokens in URLs.</div>
+        <div class="scenario"><strong>Resolved flow:</strong> The PDF shows the actual username, safely renders the ampersand, wraps the long number within the header and keeps the issuance date on its own line. A user without access receives an authorization response rather than a public file.</div>
+        <div class="verification"><strong>Verification:</strong> Regression tests cover document generation, recorded-by usernames, PDF access control and safe header rendering.</div>
+      </article>
+    </section>
+
+    <section id="security">
+      <h2>4. Authentication and authorization challenges</h2>
+
+      <article class="challenge card">
+        <span class="label">CSRF</span><span class="label">Cookies</span>
+        <h3>Challenge: local login failed after strengthening authentication</h3>
+        <p>After adding CSRF protection, local login returned “CSRF cookie not set”. The browser was calling the endpoint, but the initialization cookie/header flow and development origin handling were inconsistent.</p>
+        <div class="scenario"><strong>Example scenario:</strong> The browser successfully calls <code>GET /api/v1/auth/csrf/</code>, but the following login POST returns 403 because the cookie is not sent or the header is empty when the frontend uses a different local hostname.</div>
+        <div class="resolution"><strong>Resolution:</strong> I traced the request sequence through the frontend Axios client, CSRF endpoint, cookie policy and Vite proxy. I kept CSRF enabled, ensured credentials were included, populated the CSRF header from the cookie, aligned local hostnames, and kept production secure-cookie/HTTPS settings separate from local HTTP settings. Refresh tokens remain HTTP-only, rotated and blacklisted; access tokens remain in memory.</div>
+        <div class="scenario"><strong>Resolved flow:</strong> The SPA initializes CSRF, Axios sends credentials and the matching header, login returns an access token plus an HTTP-only refresh cookie, and a failed refresh cannot be replayed after rotation.</div>
+        <div class="verification"><strong>Verification:</strong> Authentication regression tests cover CSRF initialization, login, refresh rotation, logout and invalid requests.</div>
+      </article>
+
+      <article class="challenge card">
+        <span class="label">Authorization</span><span class="label">Object scope</span>
+        <h3>Challenge: enforcing property boundaries across many modules</h3>
+        <p>Checking only whether a user belonged to an Owner or Manager group was not sufficient. A manager could potentially access another property through a guessed object ID if querysets and object checks were not aligned.</p>
+        <div class="scenario"><strong>Example scenario:</strong> Manager A knows the numeric ID of a lease belonging to Property B and requests <code>GET /api/v1/leases/17/</code> directly instead of navigating through the UI.</div>
+        <div class="resolution"><strong>Resolution:</strong> I applied defense in depth: route-level permission classes, role/property-scoped querysets, object-level checks, serializer querysets and server-controlled fields. Tenant access is linked to the tenant’s own user and lease; tenant-facing listing discovery is a separate read-only endpoint.</div>
+        <div class="scenario"><strong>Resolved flow:</strong> Property B is excluded from Manager A’s queryset, and the direct-ID request returns a controlled denial. The same user can still access records for the property assigned to them.</div>
+        <div class="verification"><strong>Verification:</strong> Authorization tests cover owner/manager cross-property denial, tenant personal-record scope, read-only financial access and management-only actions.</div>
+      </article>
+    </section>
+
+    <section id="frontend">
+      <h2>5. Frontend and UX challenges</h2>
+
+      <article class="challenge card">
+        <span class="label">API integration</span><span class="label">Pagination</span>
+        <h3>Challenge: accurate statistics with paginated APIs</h3>
+        <p>Table pages are intentionally paginated, but summary cards must represent all records the current user is authorized to see. Counting only the visible rows produced misleading totals.</p>
+        <div class="scenario"><strong>Example scenario:</strong> An owner has 47 rent schedules but the table shows 10 rows on page one. Summing those 10 rows makes “Total outstanding” appear lower than the owner’s real portfolio balance.</div>
+        <div class="resolution"><strong>Resolution:</strong> I inspected the actual serializer response shapes and implemented a separate authorized-count/aggregation retrieval strategy where supported, while retaining pagination for tables. The UI treats the backend as the source of truth and refreshes records and summaries after mutations.</div>
+        <div class="scenario"><strong>Resolved flow:</strong> The table remains page-sized for usability, while summary requests use the same authorization scope to calculate all 47 records. Recording a payment refreshes both the current row and the global cards.</div>
+      </article>
+
+      <article class="challenge card">
+        <span class="label">Responsive UI</span><span class="label">Accessibility</span>
+        <h3>Challenge: making dense operational tables usable on smaller screens</h3>
+        <p>Leases, rent, invoices, receipts and maintenance records have many columns. A desktop-only table created horizontal overflow and made actions difficult to reach on mobile.</p>
+        <div class="scenario"><strong>Example scenario:</strong> On a 390px phone, an invoice number, tenant name, property, dates and two actions compete for the same width, causing the whole dashboard—not just the table—to scroll sideways.</div>
+        <div class="resolution"><strong>Resolution:</strong> I standardized table containers with contained horizontal scrolling, consistent column widths, stable row heights, aligned filters and responsive modal/card layouts. Actions are keyboard-accessible, status values are readable labels, and destructive/state-changing actions use confirmation dialogs.</div>
+        <div class="scenario"><strong>Resolved flow:</strong> The page itself stays within the viewport; only the table region scrolls horizontally. Details and PDF buttons remain aligned on desktop and become accessible stacked controls on mobile.</div>
+      </article>
+
+      <article class="challenge card">
+        <span class="label">Navigation</span><span class="label">Branding</span>
+        <h3>Challenge: preserving a usable sidebar as modules expanded</h3>
+        <p>Adding availability, renewals, reporting, billing and maintenance made the sidebar exceed the viewport and created a distracting scrollbar.</p>
+        <div class="scenario"><strong>Example scenario:</strong> On a laptop with a short viewport, the navigation scrollbar pushes the logout control below the fold and makes the active route difficult to identify.</div>
+        <div class="resolution"><strong>Resolution:</strong> I kept the logo and logout regions fixed, made only the navigation list scrollable, reduced spacing slightly, used a thin dark scrollbar and preserved route order, icons, width and active-link styling.</div>
+        <div class="scenario"><strong>Resolved flow:</strong> The brand remains visible at the top, logout remains reachable at the bottom, and only the middle navigation list scrolls when all modules cannot fit.</div>
+      </article>
+    </section>
+
+    <section id="deployment">
+      <h2>6. Deployment and operations challenges</h2>
+
+      <article class="challenge card">
+        <span class="label">Linux VPS</span><span class="label">Nginx</span>
+        <h3>Challenge: preparing a secure production topology</h3>
+        <p>The platform needed to run behind Nginx on a Linux VPS without exposing Gunicorn or PostgreSQL publicly, while still serving React deep links and API errors correctly.</p>
+        <div class="scenario"><strong>Example scenario:</strong> A request to <code>/api/v1/leases/</code> must return JSON through HTTPS, while a browser request to <code>/dashboard</code> must return the React application and PostgreSQL must remain unreachable from the internet.</div>
+        <div class="resolution"><strong>Resolution:</strong> I used Nginx as the TLS/static/reverse-proxy boundary, Gunicorn bound only to loopback under systemd, a private PostgreSQL listener and a dedicated service account. API paths proxy directly so JSON errors are not replaced by the SPA fallback. The lease processor runs through a persistent daily systemd timer.</div>
+        <div class="scenario"><strong>Resolved flow:</strong> Nginx terminates TLS, serves hashed frontend assets, proxies API traffic to Gunicorn on loopback, and the timer runs lifecycle processing independently of browser traffic. Port 5432 is not publicly exposed.</div>
+        <div class="verification"><strong>Verification:</strong> Deployment checks cover Django configuration, static collection, service health, Nginx configuration, HTTPS, CSRF origins, deep links, PDF downloads and timer logs on the target VPS.</div>
+      </article>
+
+      <article class="challenge card">
+        <span class="label">QA isolation</span><span class="label">Data safety</span>
+        <h3>Challenge: seeding realistic role-based demonstration data safely</h3>
+        <p>Authorization testing required connected records for seven roles, but demonstration data had to remain separate from the original development database and credentials could not be committed.</p>
+        <div class="scenario"><strong>Example scenario:</strong> I need an owner, manager and tenant for each of two fictional properties, with a listing, approved application, lease, rent payment, deposit, invoice, receipt and maintenance request—without touching real development records.</div>
+        <div class="resolution"><strong>Resolution:</strong> I used a dedicated database/environment guard, fictional properties and users, validated business services for leases/finance/maintenance, private credential files with restrictive permissions, and explicit refusal when the selected database was not empty or did not match the QA name. The production seed run used temporary process-only settings and did not change application source.</div>
+        <div class="scenario"><strong>Resolved flow:</strong> The command refuses to run against a non-empty or protected database, creates only fictional records in the selected database, stores credentials outside source control, and leaves the original development database unchanged.</div>
+      </article>
+    </section>
+
+    <section id="lessons">
+      <h2>7. Engineering lessons and interview summary</h2>
+      <ul>
+        <li>I put security and business rules in the backend first; frontend role hiding improves usability but is never the authorization boundary.</li>
+        <li>I used database constraints and transactions as a second line of defense against races and alternative write paths.</li>
+        <li>I treated financial and lifecycle history as append-only wherever possible, which makes auditing and reconciliation safer.</li>
+        <li>I verified each change with the project’s existing conventions and tests instead of introducing a parallel architecture.</li>
+        <li>I documented deployment-specific limitations honestly: TLS, HSTS activation, shared rate limiting, backups and restore drills still require operational verification on the target environment.</li>
+      </ul>
+      <p class="note"><strong>Interview answer:</strong> “The hardest part was not creating CRUD screens; it was preserving invariants across connected workflows. I solved that with layered authorization, server-owned fields, atomic services, row locking and PostgreSQL constraints. Then I made the React UI reflect those backend rules with accurate pagination, responsive layouts and clear error states.”</p>
+    </section>
+
+    <footer>OmniProperties · OmniTeckno · Technical challenges and resolutions</footer>
+  </div>
+</body>
+</html>

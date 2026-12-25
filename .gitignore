@@ -46,5 +46,10 @@ pnpm-debug.log*
 # Logs
 *.log
 .DS_Store
+
+# Local generated artifacts and Office lock files
+output/
+tmp/
+~$*.pptx
 # Local rehearsal certificates
 deploy/rehearsal/certs/

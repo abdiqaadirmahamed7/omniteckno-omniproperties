@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
+  <title id="title">OmniProperties production architecture</title>
+  <desc id="desc">Browser and React communicate through Nginx to Django Gunicorn, domain services and PostgreSQL, with a systemd lease timer.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 z" fill="#183b56"/></marker></defs>
+  <rect width="1100" height="440" fill="#f6f9fc"/>
+  <rect x="40" y="50" width="1020" height="330" rx="18" fill="#e8f0f7" stroke="#b8cad9" stroke-width="2"/>
+  <text x="70" y="88" font-family="Arial" font-size="22" font-weight="700" fill="#102a43">Linux VPS</text>
+  <!-- connectors are deliberately drawn before the cards so arrows never cover labels -->
+  <g stroke="#183b56" stroke-width="3" fill="none" marker-end="url(#arrow)"><path d="M225 200 H275"/><path d="M425 200 H475"/><path d="M655 200 H705"/><path d="M885 200 H935"/><path d="M565 300 V255"/><path d="M795 300 V255"/></g>
+  <g font-family="Arial" text-anchor="middle">
+    <g fill="#ffffff" stroke="#183b56" stroke-width="2">
+      <rect x="75" y="160" width="150" height="80" rx="12"/><rect x="275" y="160" width="150" height="80" rx="12"/>
+      <rect x="475" y="145" width="180" height="110" rx="12"/><rect x="705" y="145" width="180" height="110" rx="12"/><rect x="935" y="145" width="90" height="110" rx="12"/>
+      <rect x="475" y="300" width="180" height="52" rx="12" fill="#fff7e6"/><rect x="705" y="300" width="180" height="52" rx="12" fill="#fff7e6"/>
+    </g>
+    <g fill="#102a43" font-size="16"><text x="150" y="193">Browser</text><text x="150" y="216">React SPA</text><text x="350" y="193">Nginx</text><text x="350" y="216">TLS + static</text><text x="565" y="180">Gunicorn</text><text x="565" y="204">Django REST</text><text x="565" y="228">API</text><text x="795" y="180">Domain services</text><text x="795" y="204">permissions</text><text x="795" y="228">financial workflows</text><text x="980" y="190">PostgreSQL</text><text x="980" y="214">database</text><text x="565" y="332">systemd timer</text><text x="795" y="332">backup process</text></g>
+  </g>
+</svg>
